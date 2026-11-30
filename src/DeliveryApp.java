@@ -26,7 +26,7 @@ public class DeliveryApp {
     // Все созданные коробки
     private static final List<ParcelBox<Parcel>> allBoxes = new ArrayList<>();
 
-    static void main(String[] args) {
+    public static void main(String[] args) {
         // В классе консольного интерфейса создайте сразу три коробки — по одной для каждого типа посылок.
         int numbersOfBoxesToCreate = 3;
         int maxBoxWeight = 10;
