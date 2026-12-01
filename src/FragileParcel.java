@@ -13,7 +13,13 @@ public class FragileParcel extends Parcel implements Trackable {
             а затем Посылка <<XXX>> упакована, где XXX — описание посылки.
         */
         System.out.println("Посылка <<" + this.getDescription() + ">> обёрнута в защитную плёнку.");
-        System.out.println("Посылка <<" + this.getDescription() + ">> упакована.");
+
+        // Замечание:
+        // Это часть реализации метода packageItem в Parcel, нужно вызвать реализацию через super и дополнить упаковкой в защитную пленку.
+        // Было:
+        // System.out.println("Посылка <<" + this.description + ">> упакована.");
+        // Исправление:
+        super.packageItem();
     }
 
 
@@ -28,9 +34,11 @@ public class FragileParcel extends Parcel implements Trackable {
         System.out.println("Хрупкая посылка <<" + this.getDescription() + ">> изменила местоположение на <<" + newLocation + ">>.");
     }
 
-    @Override
-    public String toString() {        
-        String str = super.toString();
-        return str;
-    }
+    // Замечание: Реализация toString() такая же, метод переопределять не нужно, класс наследует реализацию от Parcel
+    // Было:
+    //    @Override
+    //    public String toString() {
+    //        String str = super.toString();
+    //        return str;
+    //    }
 }

@@ -4,9 +4,11 @@ public class StandardParcel extends Parcel {
         super(description, weight, deliveryAddress, sendDay, ParcelType.STANDARD);
     }
 
-    @Override
-    public String toString() {
-        String str = super.toString();
-        return str;
-    }
+    // Замечание: Реализация toString() такая же, метод переопределять не нужно, класс наследует реализацию от Parcel
+    // Было:
+    //    @Override
+    //    public String toString() {
+    //        String str = super.toString();
+    //        return str;
+    //    }
 }

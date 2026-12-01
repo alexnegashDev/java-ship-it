@@ -24,9 +24,9 @@ public class ParcelBox<T extends Parcel> {
     }
 
     public boolean addParcel(T parcelToAdd) {
-      if (parcelsInABox.size() > 0) {
+      if (!parcelsInABox.isEmpty()) {
         // Если коробка не пустая проверить на соответствие тип посылки
-        T parcel = parcelsInABox.get(0); // Считаем что все элементы не null
+        T parcel = parcelsInABox.getFirst(); // Считаем что все элементы не null
         
         if (!parcel.getParcelType().equals(parcelToAdd.getParcelType())) {
           System.out.println("Ошибка. Такой тип посылки нельзя добавить в эту коробку.");

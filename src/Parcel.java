@@ -1,6 +1,11 @@
 import java.util.Objects;
 
-abstract class Parcel {
+// Замечание:
+// Не нужно забывать про модификатор public для классов, это делает их доступными откуда угодно,
+// сейчас используется модификатор по умолчанию и класс не будет доступен из другого пакета.
+// Было: abstract class Parcel {...
+// Исправление:
+public abstract class Parcel {
 
     /*
         Итак, основная сущность, с которой вы будете работать в этом ТЗ, — посылка (Parcel).
@@ -17,7 +22,13 @@ abstract class Parcel {
     private int weight;
     private String deliveryAddress;
     private int sendDay;
-    ParcelType parcelType; // Введена, чтоб не писать instanceof
+
+    // Замечание:
+    // Почему бы тоже не сделать поле private?
+    // Было:
+    // ParcelType parcelType;
+    // Исправление:
+    private ParcelType parcelType; // Введена, чтоб не писать instanceof
 
     Parcel(String description, int weight, String deliveryAddress, int sendDay, ParcelType parcelType) {
         this.description = description;
@@ -83,14 +94,8 @@ abstract class Parcel {
         return description;
     }
 
-    public String getDeliveryAddress() {
-        return deliveryAddress;
-    }
-
     // Сеттер
-    public void setWeight(int newWeight) {
-        this.weight = newWeight;
-    }
+    public void setWeight(int newWeight) { this.weight = newWeight; }
 
     @Override
     public boolean equals(Object o) {
@@ -98,8 +103,15 @@ abstract class Parcel {
         if (o == null || getClass() != o.getClass()) return false;
         Parcel parcel = (Parcel) o;
 
-        return description == parcel.description && weight == parcel.weight &&
-        deliveryAddress == parcel.deliveryAddress &&
+        // Замечание:
+        // Поля типа String сравнивать через == некорректно, это ссылочный тип и их нужно сравнивать через equals()
+        // Было:
+        //    return description == parcel.description && weight == parcel.weight &&
+        //            deliveryAddress == parcel.deliveryAddress &&
+        //            sendDay == parcel.sendDay && parcelType == parcel.parcelType;
+        // Исправление:
+        return description.equals(parcel.description) && weight == parcel.weight &&
+        deliveryAddress.equals(parcel.deliveryAddress) &&
         sendDay == parcel.sendDay && parcelType == parcel.parcelType;
     }
 
@@ -111,10 +123,10 @@ abstract class Parcel {
     @Override
     public String toString() {
         String str = "";
-        str += "    description = " + description + "\n";
-        str += "    weight = " + weight + "\n";
-        str += "    deliveryAddress = " + deliveryAddress + "\n";
-        str += "    sendDay = " + sendDay + "\n";
+        str += "    Описание \t\t\t\t" + description + "\n";
+        str += "    Вес \t\t\t\t\t" + weight + "\n";
+        str += "    Адрес назначения \t\t" + deliveryAddress + "\n";
+        str += "    Число месяца отправки \t" + sendDay + "\n";
 
         return str;
     }

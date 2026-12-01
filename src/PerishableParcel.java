@@ -1,5 +1,10 @@
 public class PerishableParcel extends Parcel {
-    static final double costPerItem = 3;
+    // Замечание:
+    // static final константы именуются в java в стиле UPPER_SNAKE_CASE
+    // К тому же, это лишнее
+    // Было:
+    // static final double costPerItem = 3;
+
     private int timeToLive; // Содержит целое число, — срок в днях, за который посылка не испортится.
 
     PerishableParcel(String description, int weight, String deliveryAddress, int sendDay, int timeToLive) {
@@ -14,20 +19,32 @@ public class PerishableParcel extends Parcel {
             Если сумма значения поля sendDay и timeToLive больше или равна currentDay, нужно вернуть false (посылка не испортилась),
             иначе — true (посылка испортилась). Возможный выход за пределы месяца можно игнорировать.
         */
-        int daysUntilExpiration = this.getSendDay() + this.getTimeToLive();
-        if (daysUntilExpiration - currentDay < 0) return true;
-        // else
-        return false;
+
+        // Замечание:
+        // Реализацию метода можно свернуть в одну строку:
+        // return (getSendDay() + getTimeToLive()) < currentDay;
+        // Через this обращаться к значениям полей в данном случае нет смысла, мы и так запросим значение экземлпяра
+        // Было:
+        //    int daysUntilExpiration = this.getSendDay() + this.getTimeToLive();
+        //    if (daysUntilExpiration - currentDay < 0) return true;
+        //    return false;
+        // Исправление:
+        return getSendDay() + getTimeToLive() < currentDay;
     }
 
+    // Замечание:
+    // Тут тоже можно без this
+    // Было:
+    // public int getTimeToLive() { return this.timeToLive; }
+    // Исправление:
     public int getTimeToLive() {
-        return this.timeToLive;
+        return timeToLive;
     }
     
     @Override
     public String toString() {
         String str = super.toString();
-        str += "    timeToLive = " + timeToLive + "\n";
+        str += "    Срок годности \t\t\t" + timeToLive + "\n";
         return str;
     }
 }
